@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<title>Hockeybingo</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+    }
+    .bingo-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        max-width: 700px;
+        margin: 20px auto;
+    }
+    .cell {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 2px solid #ccc;
+        text-align: center;
+        cursor: pointer;
+        user-select: none;
+        transition: 0.2s;
+    }
+    .cell.checked {
+        background: #91d18b;
+        border-color: #4e8d44;
+        color: black;
+        font-weight: bold;
+    }
+    #counter {
+        text-align: center;
+        font-size: 20px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Hockeybingo</h1>
+
+<div class="bingo-container" id="bingo">
+
+    <div class="cell">Spelare blir arg</div>
+    <div class="cell">Spelare slår en indianare</div>
+    <div class="cell">Skjuter över</div>
+    <div class="cell">Skjuter i magen på målvakten</div>
+
+    <div class="cell">Slår klubban i isen</div>
+    <div class="cell">Klagar på domslutet</div>
+    <div class="cell">Långt byte</div>
+    <div class="cell">Dricker vatten</div>
+
+    <div class="cell">Tacklar motståndarna</div>
+    <div class="cell">Krockar med medspelare</div>
+    <div class="cell">Gör målgest</div>
+    <div class="cell">Tappar pucken</div>
+
+    <div class="cell">Bryter en passning</div>
+    <div class="cell">Räddar ett skott</div>
+    <div class="cell">Missar öppet mål</div>
+    <div class="cell">Vinner tekningen</div>
+
+</div>
+
+<div id="counter">Markerade rutor: 0 / 16</div>
+
+<script>
+    const cells = document.querySelectorAll(".cell");
+    const counter = document.getElementById("counter");
+
+    cells.forEach(cell => {
+        cell.addEventListener("click", () => {
+            cell.classList.toggle("checked");
+            updateCounter();
+        });
+    });
+
+    function updateCounter() {
+        const count = document.querySelectorAll(".cell.checked").length;
+        counter.textContent = `Markerade rutor: ${count} / 16`;
+    }
+</script>
+
+</body>
+</html>
