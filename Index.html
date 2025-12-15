@@ -2,51 +2,79 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Hockeybingo</title>
+
 <style>
     body {
         font-family: Arial, sans-serif;
         background: #f0f4f8;
-        padding: 20px;
+        padding: 10px;
+        margin: 0;
     }
+
     h1 {
         text-align: center;
+        font-size: 1.6rem;
+        margin-top: 10px;
     }
+
     .bingo-container {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 10px;
-        max-width: 700px;
-        margin: 20px auto;
+        max-width: 800px;
+        margin: 15px auto;
     }
+
     .cell {
         background: white;
-        padding: 20px;
-        border-radius: 8px;
+        padding: 16px;
+        border-radius: 10px;
         border: 2px solid #ccc;
         text-align: center;
         cursor: pointer;
         user-select: none;
         transition: 0.2s;
+        font-size: 0.95rem;
+        min-height: 70px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
+
     .cell.checked {
         background: #91d18b;
         border-color: #4e8d44;
-        color: black;
         font-weight: bold;
     }
+
     #counter {
         text-align: center;
-        font-size: 20px;
-        margin-top: 20px;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    /* 🔹 Surfplatta och uppåt */
+    @media (min-width: 600px) {
+        .bingo-container {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .cell {
+            font-size: 1rem;
+            min-height: 90px;
+        }
     }
 </style>
 </head>
+
 <body>
 
-<h1>Hockeybingo</h1>
+<h1>🏒 Hockeybingo</h1>
 
-<div class="bingo-container" id="bingo">
+<div class="bingo-container">
 
     <div class="cell">Spelare blir arg</div>
     <div class="cell">Spelare slår en indianare</div>
